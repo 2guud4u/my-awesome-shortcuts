@@ -1,0 +1,206 @@
+{
+  "name": "code-markup",
+  "displayName": "Code Markup → LLM",
+  "description": "Highlight and annotate code right in the editor, then send the whole markup straight into your LLM prompt.",
+  "version": "0.1.4",
+  "publisher": "jia-local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeMarkup.addNote",
+        "title": "Mark Up Selection",
+        "category": "Code Markup",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "codeMarkup.removeAtCursor",
+        "title": "Remove Markup at Cursor",
+        "category": "Code Markup"
+      },
+      {
+        "command": "codeMarkup.clearAll",
+        "title": "Clear All Markup",
+        "category": "Code Markup",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "codeMarkup.send",
+        "title": "Send Markup to LLM",
+        "category": "Code Markup",
+        "icon": "$(send)"
+      },
+      {
+        "command": "codeMarkup.copy",
+        "title": "Copy Markup as Prompt",
+        "category": "Code Markup",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "codeMarkup.reveal",
+        "title": "Reveal Markup",
+        "category": "Code Markup"
+      },
+      {
+        "command": "codeMarkup.edit",
+        "title": "Edit Markup",
+        "category": "Code Markup",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "codeMarkup.remove",
+        "title": "Remove Markup",
+        "category": "Code Markup",
+        "icon": "$(trash)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codeMarkup.addNote",
+        "key": "ctrl+m",
+        "mac": "cmd+m",
+        "when": "editorTextFocus && editorHasSelection"
+      },
+      {
+        "command": "codeMarkup.send",
+        "key": "ctrl+shift+m",
+        "mac": "cmd+shift+m",
+        "when": "codeMarkup.hasMarkup && editorTextFocus && !inChat"
+      },
+      {
+        "command": "codeMarkup.send",
+        "key": "ctrl+shift+m",
+        "mac": "cmd+shift+m",
+        "when": "codeMarkup.hasMarkup && terminalFocus",
+        "args": { "target": "terminal" }
+      },
+      {
+        "command": "codeMarkup.send",
+        "key": "ctrl+shift+m",
+        "mac": "cmd+shift+m",
+        "when": "codeMarkup.hasMarkup && inChat",
+        "args": { "target": "chat" }
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "codeMarkup.addNote",
+          "when": "editorHasSelection",
+          "group": "9_codeMarkup@1"
+        },
+        {
+          "command": "codeMarkup.edit",
+          "when": "codeMarkup.hasMarkup",
+          "group": "9_codeMarkup@2"
+        },
+        {
+          "command": "codeMarkup.send",
+          "group": "9_codeMarkup@3"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "codeMarkup.send",
+          "when": "view == codeMarkup.annotations",
+          "group": "navigation@1"
+        },
+        {
+          "command": "codeMarkup.copy",
+          "when": "view == codeMarkup.annotations",
+          "group": "navigation@2"
+        },
+        {
+          "command": "codeMarkup.clearAll",
+          "when": "view == codeMarkup.annotations",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "codeMarkup.edit",
+          "when": "view == codeMarkup.annotations && viewItem == annotation",
+          "group": "inline@1"
+        },
+        {
+          "command": "codeMarkup.remove",
+          "when": "view == codeMarkup.annotations && viewItem == annotation",
+          "group": "inline@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "codeMarkup.reveal",
+          "when": "false"
+        },
+        {
+          "command": "codeMarkup.edit",
+          "when": "codeMarkup.hasMarkup"
+        },
+        {
+          "command": "codeMarkup.remove",
+          "when": "false"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "codeMarkup.annotations",
+          "name": "Code Markup"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "codeMarkup.annotations",
+        "contents": "No markup yet.\nSelect some code and mark it up.\n[Mark Up Selection](command:codeMarkup.addNote)"
+      }
+    ],
+    "configuration": {
+      "title": "Code Markup",
+      "properties": {
+        "codeMarkup.target": {
+          "type": "string",
+          "enum": [
+            "ask",
+            "chat",
+            "terminal",
+            "clipboard"
+          ],
+          "enumDescriptions": [
+            "Ask every time you send.",
+            "Prefill the VS Code chat input (e.g. Copilot Chat) without submitting.",
+            "Paste into the active integrated terminal (e.g. Code Puppy, Claude Code, aider) without pressing Enter.",
+            "Copy the prompt to the clipboard."
+          ],
+          "default": "ask",
+          "description": "Where 'Send Markup to LLM' delivers the prompt."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "npm run compile && node --test \"out/test/**/*.test.js\"",
+    "package": "npm run compile && vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0"
+  }
+}
