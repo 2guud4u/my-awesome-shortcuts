@@ -102,3 +102,22 @@ npm run package
 
 The package has no runtime dependencies. Tests cover formatting and mocked command delivery;
 a real VS Code terminal/chat smoke test is still recommended before wider rollout.
+
+## Setup on a new machine
+
+1. Install VS Code (needs `^1.90.0`):
+   ```sh
+   brew install --cask visual-studio-code
+   ```
+2. Install the packaged extension (this folder or the share ZIP both contain it):
+   ```sh
+   code --install-extension code-line-reference-0.1.0.vsix
+   ```
+   Or from the UI: Extensions (Cmd+Shift+X) → **…** → **Install from VSIX…** → pick the `.vsix`.
+3. Run **Developer: Reload Window** if VS Code prompts.
+
+Verify: `code --list-extensions --show-versions | grep code-line-reference` should print
+`jia-local.code-line-reference@0.1.0`.
+
+No runtime dependencies — the VSIX is self-contained. Node.js 20+ is only needed
+to rebuild from source (see Development above).

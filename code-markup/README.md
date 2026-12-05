@@ -59,3 +59,21 @@ code --install-extension code-markup-*.vsix   # then run "Developer: Reload Wind
 ```
 
 Press `F5` with this folder open to start an Extension Development Host.
+
+## Setup on a new machine
+
+1. Install VS Code (needs `^1.90.0`):
+   ```sh
+   brew install --cask visual-studio-code
+   ```
+2. Install the packaged extension:
+   ```sh
+   code --install-extension code-markup-0.1.4.vsix
+   ```
+   Or from the UI: Extensions (Cmd+Shift+X) → **…** → **Install from VSIX…** → pick the `.vsix`.
+3. Run **Developer: Reload Window** if VS Code prompts.
+
+Verify: `code --list-extensions --show-versions | grep code-markup` should print
+`jia-local.code-markup@0.1.4`.
+
+No Node.js, npm, or network setup needed — the VSIX is self-contained.
