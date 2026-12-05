@@ -14,6 +14,7 @@ function harness({ target = "terminal", terminal = true, fail = false, cancel = 
     window: {
       activeTextEditor: { document: { uri: { fsPath: "/code/file.js" } }, selections: [selection] },
       activeTerminal: terminal ? { show: () => calls.push("show") } : undefined,
+      onDidChangeActiveTerminal: () => ({ dispose() {} }),
       showQuickPick: async () => cancel ? undefined : "clipboard",
       showInformationMessage: message => calls.push(message),
       showWarningMessage: message => calls.push(message),

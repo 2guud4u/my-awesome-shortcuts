@@ -5,6 +5,8 @@ const { formatReference } = require("./reference");
 
 const targets = ["terminal", "chat", "clipboard"];
 
+let lastFocusedTerminal = undefined;
+
 function activate(context) {
   for (const [command, target] of Object.entries({
     send: undefined, terminal: "terminal", chat: "chat", copy: "clipboard",
@@ -13,6 +15,11 @@ function activate(context) {
       `codeLineReference.${command}`, () => send(target),
     ));
   }
+  context.subscriptions.push(
+    vscode.window.onDidChangeActiveTerminal((terminal) => {
+      if (terminal) lastFocusedTerminal = terminal;
+    }),
+  );
 }
 
 async function send(target) {
@@ -58,8 +65,8 @@ async function send(target) {
 }
 
 async function pasteToTerminal(reference) {
-  const terminal = vscode.window.activeTerminal;
-  if (!terminal) throw new Error("No active integrated terminal");
+  const terminal = vscode.window.activeTerminal || lastFocusedTerminal;
+  if (!terminal) throw new Error("No integrated terminal has been opened yet. Open one first, then try again.");
   const previous = await vscode.env.clipboard.readText();
   await vscode.env.clipboard.writeText(reference);
   try {

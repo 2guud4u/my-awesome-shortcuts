@@ -8,6 +8,7 @@
   "engines": { "vscode": "^1.90.0" },
   "categories": ["Other"],
   "main": "./src/extension.js",
+  "activationEvents": ["onCommand:codeLineReference.send", "onCommand:codeLineReference.terminal", "onCommand:codeLineReference.chat", "onCommand:codeLineReference.copy"],
   "contributes": {
     "commands": [
       { "command": "codeLineReference.send", "title": "Send Reference", "category": "Code Line Reference" },
