@@ -1,0 +1,44 @@
+{
+  "name": "diff-search",
+  "displayName": "Diff Search",
+  "description": "Cmd+F but only matches inside the git diff of the current file.",
+  "version": "0.1.0",
+  "publisher": "jia-local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "diffSearch.open",
+        "title": "Search in Diff",
+        "category": "Diff Search",
+        "icon": "$(search-view-icon)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "diffSearch.open",
+        "key": "ctrl+shift+f",
+        "mac": "cmd+shift+f",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.4.0"
+  }
+}
