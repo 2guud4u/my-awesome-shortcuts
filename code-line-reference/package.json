@@ -1,0 +1,48 @@
+{
+  "name": "code-line-reference",
+  "displayName": "Code Line Reference",
+  "description": "Send file and line references to your integrated terminal or VS Code chat with a shortcut.",
+  "version": "0.1.0",
+  "publisher": "jia-local",
+  "license": "MIT",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "codeLineReference.send", "title": "Send Reference", "category": "Code Line Reference" },
+      { "command": "codeLineReference.terminal", "title": "Send Reference to Terminal", "category": "Code Line Reference" },
+      { "command": "codeLineReference.chat", "title": "Send Reference to Chat", "category": "Code Line Reference" },
+      { "command": "codeLineReference.copy", "title": "Copy Reference", "category": "Code Line Reference" }
+    ],
+    "keybindings": [
+      { "command": "codeLineReference.send", "key": "ctrl+l", "mac": "cmd+l", "when": "editorTextFocus && !inChat && resourceScheme != untitled" },
+      { "command": "codeLineReference.chat", "key": "ctrl+shift+l", "mac": "cmd+shift+l", "when": "editorTextFocus && !inChat && resourceScheme != untitled" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "codeLineReference.terminal", "group": "9_codeReference@1" },
+        { "command": "codeLineReference.chat", "group": "9_codeReference@2" },
+        { "command": "codeLineReference.copy", "group": "9_codeReference@3" }
+      ]
+    },
+    "configuration": {
+      "title": "Code Line Reference",
+      "properties": {
+        "codeLineReference.target": {
+          "type": "string", "enum": ["terminal", "chat", "clipboard", "ask"], "default": "terminal",
+          "description": "Destination for Cmd+L (Ctrl+L on Windows/Linux). Chat is prefilled, not submitted."
+        },
+        "codeLineReference.pathStyle": {
+          "type": "string", "enum": ["absolute", "relative"], "default": "absolute",
+          "description": "Absolute paths match the original Code Reference Copier setup. Relative paths are workspace-relative."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "npm test && vsce package --allow-missing-repository"
+  },
+  "devDependencies": { "@vscode/vsce": "3.7.1" }
+}
